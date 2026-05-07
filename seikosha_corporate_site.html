@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>誠廣社 SEIKOSHA INC.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1f3c;
+  --navy-mid:#162848;
+  --navy-light:#1e3a5f;
+  --gold:#b8922a;
+  --white:#ffffff;
+  --off-white:#f7f6f3;
+  --gray-light:#e8e6e1;
+  --gray-mid:#9a9690;
+  --gray-dark:#4a4844;
+  --text-main:#1a1916;
+  --text-sub:#6b6862;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  color:var(--text-main);
+  background:var(--white);
+  overflow-x:hidden;
+  line-height:1.75;
+}
+.en{font-family:'Cormorant Garamond',serif;letter-spacing:0.12em}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--off-white)}
+::-webkit-scrollbar-thumb{background:var(--navy)}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4vw;height:72px;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--gray-light);
+  transition:all 0.4s ease;
+}
+header.scrolled{height:60px;border-bottom-color:rgba(13,31,60,0.15)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.logo-mark svg{width:36px;height:36px}
+.logo-text{display:flex;flex-direction:column;gap:0}
+.logo-ja{font-size:14px;font-weight:700;letter-spacing:0.12em;color:var(--navy);line-height:1.2}
+.logo-en{font-size:9px;font-weight:400;letter-spacing:0.22em;color:var(--gray-mid);font-family:'Cormorant Garamond',serif}
+nav{display:flex;align-items:center;gap:2.5vw}
+nav a{
+  font-size:11px;font-weight:500;letter-spacing:0.18em;
+  color:var(--gray-dark);text-decoration:none;
+  transition:color 0.3s;position:relative;padding-bottom:2px;
+  font-family:'Cormorant Garamond',serif;
+}
+nav a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--navy);transition:width 0.3s ease;
+}
+nav a:hover{color:var(--navy)}
+nav a:hover::after{width:100%}
+.nav-cta{
+  background:var(--navy);color:var(--white)!important;
+  padding:9px 22px;font-size:11px!important;letter-spacing:0.15em;
+  border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;
+  transition:background 0.3s!important;
+}
+.nav-cta:hover{background:var(--navy-light)!important}
+.nav-cta::after{display:none!important}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:0 4vw;
+  padding-top:72px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left{padding-right:6vw;z-index:2}
+.hero-label{
+  font-size:10px;letter-spacing:0.35em;color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 1s 0.3s forwards;
+}
+.hero-catch{
+  font-size:clamp(2.4rem,4.2vw,3.8rem);
+  font-weight:300;line-height:1.55;
+  color:var(--navy);letter-spacing:0.05em;
+  margin-bottom:1.8rem;
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+}
+.hero-catch span{font-weight:700}
+.hero-sub{
+  font-size:13px;font-weight:300;line-height:2;
+  color:var(--text-sub);max-width:360px;
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--navy);color:var(--white);
+  padding:16px 36px;font-size:12px;letter-spacing:0.2em;
+  border:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif;
+  font-weight:500;text-decoration:none;
+  transition:all 0.35s ease;
+  opacity:0;animation:fadeUp 1s 0.9s forwards;
+}
+.hero-cta:hover{background:var(--navy-light);gap:20px}
+.hero-cta-arrow{transition:transform 0.3s}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+.hero-right{
+  height:100vh;position:relative;
+  opacity:0;animation:fadeIn 1.2s 0.4s forwards;
+}
+.hero-visual{
+  position:absolute;inset:0;
+  background:var(--navy);
+  overflow:hidden;
+}
+.hero-img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0.45;mix-blend-mode:multiply;
+  transform:scale(1.05);
+  transition:transform 8s ease;
+}
+.hero-img.loaded{transform:scale(1)}
+.hero-geo{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg, var(--navy) 0%, transparent 60%),
+    linear-gradient(315deg, rgba(13,31,60,0.6) 0%, transparent 50%);
+}
+.hero-lines{position:absolute;inset:0;opacity:0.15}
+.hero-badge{
+  position:absolute;bottom:10%;right:8%;
+  width:120px;height:120px;
+  border:1px solid rgba(255,255,255,0.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;color:rgba(255,255,255,0.7);
+}
+.hero-badge-num{font-size:2.2rem;font-weight:300;font-family:'Cormorant Garamond',serif;color:white}
+.hero-badge-sub{font-size:8px;letter-spacing:0.3em;color:rgba(255,255,255,0.6)}
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--gray-mid);font-size:9px;letter-spacing:0.3em;
+  font-family:'Cormorant Garamond',serif;
+  opacity:0;animation:fadeIn 1s 1.4s forwards;
+  z-index:5;
+}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--navy),transparent);animation:scrollPulse 2s infinite}
+
+/* ===== SECTIONS COMMON ===== */
+section{padding:8rem 4vw}
+.section-header{margin-bottom:5rem}
+.section-label{
+  font-size:10px;letter-spacing:0.4em;color:var(--gold);
+  font-family:'Cormorant Garamond',serif;margin-bottom:0.8rem;
+  display:block;
+}
+.section-title{
+  font-size:clamp(1.6rem,2.8vw,2.4rem);
+  font-weight:300;color:var(--navy);
+  letter-spacing:0.06em;line-height:1.5;
+}
+.section-title strong{font-weight:700}
+
+/* ===== ABOUT ===== */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about-text p{
+  font-size:14px;font-weight:300;line-height:2.2;
+  color:var(--text-sub);margin-bottom:1.5rem;
+}
+.about-pillars{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;
+}
+.pillar{
+  border-left:2px solid var(--navy);padding-left:1rem;
+}
+.pillar-title{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:0.1em;margin-bottom:4px}
+.pillar-text{font-size:11px;color:var(--text-sub);font-weight:300}
+.about-visual{
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+  background:var(--navy);
+}
+.about-img{width:100%;height:100%;object-fit:cover;opacity:0.6;mix-blend-mode:multiply}
+.about-caption{
+  position:absolute;bottom:2rem;left:2rem;right:2rem;
+  color:rgba(255,255,255,0.7);font-size:10px;
+  letter-spacing:0.2em;font-family:'Cormorant Garamond',serif;
+  border-top:1px solid rgba(255,255,255,0.2);padding-top:1rem;
+}
+
+/* ===== SERVICE ===== */
+#service{background:var(--off-white)}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.service-card{
+  background:var(--white);
+  padding:2.5rem 1.8rem;
+  border:1px solid var(--gray-light);
+  cursor:default;
+  transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--navy);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(13,31,60,0.12)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-num{
+  font-size:2.5rem;font-weight:300;color:var(--gray-light);
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:1rem;line-height:1;
+}
+.service-title{
+  font-size:13px;font-weight:700;color:var(--navy);
+  letter-spacing:0.1em;margin-bottom:1.2rem;
+}
+.service-items{list-style:none}
+.service-items li{
+  font-size:11px;color:var(--text-sub);font-weight:300;
+  padding:0.4rem 0;border-bottom:1px solid var(--gray-light);
+  display:flex;align-items:center;gap:8px;
+}
+.service-items li:last-child{border-bottom:none}
+.service-items li::before{
+  content:'';width:4px;height:4px;background:var(--navy);
+  flex-shrink:0;
+}
+
+/* ===== WORKS ===== */
+#works{background:var(--white)}
+.works-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:1.5rem;
+}
+.work-item{
+  position:relative;overflow:hidden;cursor:pointer;background:var(--navy);
+}
+.work-item:nth-child(1){grid-column:span 7;grid-row:span 2;aspect-ratio:auto;height:400px}
+.work-item:nth-child(2){grid-column:span 5;height:190px}
+.work-item:nth-child(3){grid-column:span 5;height:190px}
+.work-item:nth-child(4){grid-column:span 4;height:260px}
+.work-item:nth-child(5){grid-column:span 4;height:260px}
+.work-item:nth-child(6){grid-column:span 4;height:260px}
+.work-img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0.65;transition:all 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  mix-blend-mode:multiply;
+}
+.work-item:hover .work-img{opacity:0.4;transform:scale(1.06)}
+.work-info{
+  position:absolute;bottom:0;left:0;right:0;padding:1.5rem;
+  background:linear-gradient(transparent,rgba(13,31,60,0.85));
+  transform:translateY(4px);transition:transform 0.4s;
+}
+.work-item:hover .work-info{transform:translateY(0)}
+.work-cat{font-size:9px;letter-spacing:0.3em;color:var(--gold);font-family:'Cormorant Garamond',serif;margin-bottom:4px}
+.work-title{font-size:13px;color:white;font-weight:500;letter-spacing:0.05em}
+
+/* ===== STRENGTH ===== */
+#strength{background:var(--navy)}
+#strength .section-label{color:var(--gold)}
+#strength .section-title{color:white}
+.strength-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.strength-item{
+  border-top:1px solid rgba(255,255,255,0.15);padding-top:2rem;
+  transition:border-color 0.3s;
+}
+.strength-item:hover{border-color:var(--gold)}
+.strength-icon{
+  width:48px;height:48px;margin-bottom:1.5rem;
+  color:var(--gold);
+}
+.strength-title{font-size:14px;font-weight:700;color:white;letter-spacing:0.08em;margin-bottom:0.8rem}
+.strength-text{font-size:12px;font-weight:300;color:rgba(255,255,255,0.55);line-height:2}
+
+/* ===== FLOW ===== */
+#flow{background:var(--off-white)}
+.flow-timeline{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;margin-top:3rem;position:relative;
+}
+.flow-timeline::before{
+  content:'';position:absolute;top:28px;left:calc(10%);right:calc(10%);
+  height:1px;background:var(--navy);z-index:0;
+}
+.flow-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;position:relative;z-index:1;
+}
+.flow-dot{
+  width:56px;height:56px;
+  background:var(--white);border:2px solid var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:500;color:var(--navy);
+  transition:all 0.3s;
+}
+.flow-step:hover .flow-dot{background:var(--navy);color:white}
+.flow-step-num{font-size:9px;letter-spacing:0.25em;color:var(--gold);margin-bottom:0.4rem;font-family:'Cormorant Garamond',serif}
+.flow-step-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:0.5rem}
+.flow-step-text{font-size:11px;color:var(--text-sub);font-weight:300;line-height:1.8;max-width:120px}
+
+/* ===== NEWS ===== */
+#news{background:var(--white)}
+.news-list{border-top:1px solid var(--gray-light)}
+.news-item{
+  display:grid;grid-template-columns:120px 80px 1fr auto;
+  align-items:center;gap:2rem;
+  padding:1.4rem 0;border-bottom:1px solid var(--gray-light);
+  text-decoration:none;color:inherit;
+  transition:all 0.3s;
+}
+.news-item:hover{padding-left:8px}
+.news-date{font-size:11px;color:var(--text-sub);font-family:'Cormorant Garamond',serif;letter-spacing:0.1em}
+.news-tag{
+  font-size:9px;letter-spacing:0.2em;
+  border:1px solid var(--navy);color:var(--navy);
+  padding:3px 10px;text-align:center;
+}
+.news-title{font-size:13px;font-weight:400;color:var(--text-main);letter-spacing:0.03em}
+.news-arrow{color:var(--gray-mid);font-size:1rem;transition:transform 0.3s}
+.news-item:hover .news-arrow{transform:translateX(4px);color:var(--navy)}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--navy);padding:8rem 4vw}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center}
+.contact-label{font-size:10px;letter-spacing:0.4em;color:var(--gold);font-family:'Cormorant Garamond',serif;margin-bottom:1.5rem;display:block}
+.contact-title{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;color:white;letter-spacing:0.06em;margin-bottom:1rem;line-height:1.45}
+.contact-title strong{font-weight:700}
+.contact-sub{font-size:13px;color:rgba(255,255,255,0.5);font-weight:300;margin-bottom:3rem}
+.contact-form{text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem;position:relative}
+.form-label{font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;display:block}
+.form-input{
+  width:100%;background:rgba(255,255,255,0.07);
+  border:none;border-bottom:1px solid rgba(255,255,255,0.2);
+  color:white;padding:12px 0;font-size:13px;font-weight:300;
+  font-family:'Noto Sans JP',sans-serif;outline:none;
+  transition:border-color 0.3s;
+}
+.form-input:focus{border-bottom-color:rgba(255,255,255,0.7)}
+.form-input::placeholder{color:rgba(255,255,255,0.25);font-size:13px}
+.form-textarea{height:100px;resize:none}
+.form-submit{
+  width:100%;background:white;color:var(--navy);
+  border:none;padding:18px;font-size:12px;
+  letter-spacing:0.25em;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;margin-top:1.5rem;
+  transition:all 0.35s;
+}
+.form-submit:hover{background:var(--off-white);letter-spacing:0.32em}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--text-main);color:rgba(255,255,255,0.4);
+  padding:3rem 4vw;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:10px;letter-spacing:0.15em;font-family:'Cormorant Garamond',serif}
+.footer-nav{display:flex;gap:2rem}
+.footer-nav a{font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.3s}
+.footer-nav a:hover{color:rgba(255,255,255,0.7)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollPulse{0%,100%{transform:scaleY(0.8);opacity:0.4}50%{transform:scaleY(1);opacity:1}}
+.reveal{opacity:0;transform:translateY(32px);transition:all 0.8s cubic-bezier(0.25,0.46,0.45,0.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="14" height="14" fill="#0d1f3c"/>
+        <rect x="20" y="2" width="14" height="14" fill="none" stroke="#0d1f3c" stroke-width="1.5"/>
+        <rect x="2" y="20" width="14" height="14" fill="none" stroke="#0d1f3c" stroke-width="1.5"/>
+        <rect x="20" y="20" width="14" height="14" fill="#b8922a"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-ja">誠廣社</span>
+      <span class="logo-en">SEIKOSHA INC.</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#service">SERVICE</a>
+    <a href="#works">WORKS</a>
+    <a href="#flow">FLOW</a>
+    <a href="#news">NEWS</a>
+    <a href="#contact" class="nav-cta">CONTACT</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-label en">CREATIVE AGENCY FOR AGRICULTURE &amp; REGIONAL</p>
+    <h1 class="hero-catch">
+      価値をつくり、<br>
+      <span>心を動かし、</span><br>
+      成果をつくる。
+    </h1>
+    <p class="hero-sub">農業関係のお得意様のWeb企画制作、紙媒体広告、ラジオ広告、販売促進を一貫して支援。</p>
+    <a href="#contact" class="hero-cta">
+      無料で相談する
+      <span class="hero-cta-arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&q=80" alt="農業風景" onload="this.classList.add('loaded')">
+      <div class="hero-geo"></div>
+      <svg class="hero-lines" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+        <line x1="0" y1="0" x2="600" y2="400" stroke="white" stroke-width="0.5"/>
+        <line x1="0" y1="200" x2="400" y2="800" stroke="white" stroke-width="0.5"/>
+        <line x1="300" y1="0" x2="600" y2="800" stroke="white" stroke-width="0.3"/>
+        <rect x="400" y="100" width="150" height="150" fill="none" stroke="white" stroke-width="0.5"/>
+      </svg>
+      <div class="hero-badge">
+        <span class="hero-badge-num en">30</span>
+        <span class="hero-badge-sub en">YEARS</span>
+        <span class="hero-badge-sub" style="font-size:7px;font-family:'Noto Sans JP',sans-serif">の実績</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="en">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal">
+      <span class="section-label en">ABOUT US</span>
+      <h2 class="section-title">地域と農業を、<strong>伝える力</strong>で支える。</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>誠廣社は、農業関係のお得意様を中心に、30年以上にわたって地域の声を社会へ届けてきた総合広告会社です。生産者の情熱と地域の魅力を、最適なメディアを通じて表現することが私たちの使命です。</p>
+        <p>Webから紙媒体、ラジオ、そして販売促進まで——すべてのタッチポイントで一貫したブランド体験をデザインし、クライアントの成果に貢献します。</p>
+        <div class="about-pillars">
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-title">地域密着</div>
+            <div class="pillar-text">地域の文化と課題を深く理解した提案力</div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-title">生産者視点</div>
+            <div class="pillar-text">農業の現場を知るからこその表現力</div>
+          </div>
+          <div class="pillar reveal reveal-delay-3">
+            <div class="pillar-title">クロスメディア</div>
+            <div class="pillar-text">Web・紙・ラジオを横断した統合PR</div>
+          </div>
+          <div class="pillar reveal reveal-delay-4">
+            <div class="pillar-title">長年の信頼</div>
+            <div class="pillar-text">30年以上の実績が生む安心感</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <img class="about-img" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="農業">
+        <div class="about-caption en">SUPPORTING AGRICULTURE AND REGIONAL COMMUNITIES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal">
+      <span class="section-label en">SERVICE</span>
+      <h2 class="section-title">ワンストップで支える、<strong>4つのサービス</strong></h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-num en">01</div>
+        <div class="service-title">Web企画・制作</div>
+        <ul class="service-items">
+          <li>コーポレートサイト</li>
+          <li>LP制作</li>
+          <li>SNS運用</li>
+          <li>バナー制作</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num en">02</div>
+        <div class="service-title">紙媒体広告</div>
+        <ul class="service-items">
+          <li>チラシ・ポスター</li>
+          <li>パンフレット</li>
+          <li>カタログ制作</li>
+          <li>DM設計</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num en">03</div>
+        <div class="service-title">ラジオ広告</div>
+        <ul class="service-items">
+          <li>CM企画・制作</li>
+          <li>原稿・音声制作</li>
+          <li>番組タイアップ</li>
+          <li>効果測定</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num en">04</div>
+        <div class="service-title">販売促進支援</div>
+        <ul class="service-items">
+          <li>キャンペーン企画</li>
+          <li>店頭販促</li>
+          <li>ブランディング</li>
+          <li>イベント企画</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal" style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div>
+        <span class="section-label en">WORKS</span>
+        <h2 class="section-title">選ばれ続ける、<strong>制作実績</strong></h2>
+      </div>
+      <a href="#" style="font-size:11px;letter-spacing:0.2em;color:var(--navy);font-family:'Cormorant Garamond',serif;text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px">VIEW ALL →</a>
+    </div>
+    <div class="works-grid reveal">
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1465079828672-7aef8c7db5f8?w=900&q=80" alt="実績1">
+        <div class="work-info">
+          <div class="work-cat en">WEB / BRANDING</div>
+          <div class="work-title">農産物ブランドサイト制作</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=600&q=80" alt="実績2">
+        <div class="work-info">
+          <div class="work-cat en">PRINT / CAMPAIGN</div>
+          <div class="work-title">JA秋の収穫祭キャンペーン</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80" alt="実績3">
+        <div class="work-info">
+          <div class="work-cat en">RADIO / LOCAL</div>
+          <div class="work-title">地域イベント告知CM制作</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500&q=80" alt="実績4">
+        <div class="work-info">
+          <div class="work-cat en">PROMOTION</div>
+          <div class="work-title">直売所リブランディング支援</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=500&q=80" alt="実績5">
+        <div class="work-info">
+          <div class="work-cat en">WEB / DIGITAL</div>
+          <div class="work-title">農業法人コーポレートサイト</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <img class="work-img" src="https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=500&q=80" alt="実績6">
+        <div class="work-info">
+          <div class="work-cat en">PRINT / CATALOG</div>
+          <div class="work-title">産品カタログ・販促物制作</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTH -->
+<section id="strength" style="padding:8rem 4vw">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal">
+      <span class="section-label en">STRENGTH</span>
+      <h2 class="section-title" style="color:white">誠廣社を選ぶ、<strong>4つの理由</strong></h2>
+    </div>
+    <div class="strength-grid">
+      <div class="strength-item reveal">
+        <svg class="strength-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 14 L30 22 L24 30 L18 22 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="strength-title">地域密着型の提案力</div>
+        <p class="strength-text">地域の文化・慣習を熟知した担当者が対応。地元目線での企画提案が可能です。</p>
+      </div>
+      <div class="strength-item reveal reveal-delay-1">
+        <svg class="strength-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="26" y="8" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="8" y="26" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="26" y="26" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div class="strength-title">クロスメディア対応</div>
+        <p class="strength-text">Web・紙・ラジオを一元管理。メッセージの一貫性を保ちながら複数媒体を最適化。</p>
+      </div>
+      <div class="strength-item reveal reveal-delay-2">
+        <svg class="strength-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M8 36 L18 20 L26 28 L34 14 L44 24" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="44" cy="24" r="3" fill="currentColor"/>
+        </svg>
+        <div class="strength-title">販促まで伴走</div>
+        <p class="strength-text">企画・制作だけでなく、効果検証・改善提案まで一貫したサポートを提供。</p>
+      </div>
+      <div class="strength-item reveal reveal-delay-3">
+        <svg class="strength-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M24 8 L24 40 M8 24 L40 24" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 14 L34 34 M34 14 L14 34" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div class="strength-title">農業業界への深い理解</div>
+        <p class="strength-text">農業・食品分野のクライアントに特化した専門知識と実績で、的確な表現を実現。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal">
+      <span class="section-label en">PROCESS</span>
+      <h2 class="section-title">安心して任せられる、<strong>制作フロー</strong></h2>
+    </div>
+    <div class="flow-timeline">
+      <div class="flow-step reveal">
+        <div class="flow-dot en">01</div>
+        <div class="flow-step-num en">STEP 01</div>
+        <div class="flow-step-title">ヒアリング</div>
+        <p class="flow-step-text">課題・目標・ターゲットを丁寧にお聞きします</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-dot en">02</div>
+        <div class="flow-step-num en">STEP 02</div>
+        <div class="flow-step-title">企画提案</div>
+        <p class="flow-step-text">最適なメディア戦略とクリエイティブ案を提案</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-dot en">03</div>
+        <div class="flow-step-num en">STEP 03</div>
+        <div class="flow-step-title">制作</div>
+        <p class="flow-step-text">プロのクリエイターが高品質なコンテンツを制作</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-3">
+        <div class="flow-dot en">04</div>
+        <div class="flow-step-num en">STEP 04</div>
+        <div class="flow-step-title">広告展開</div>
+        <p class="flow-step-text">各媒体への展開・出稿・掲載を一元管理</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-4">
+        <div class="flow-dot en">05</div>
+        <div class="flow-step-num en">STEP 05</div>
+        <div class="flow-step-title">効果検証</div>
+        <p class="flow-step-text">数値分析・レポーティングで継続的に改善</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header reveal" style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div>
+        <span class="section-label en">NEWS</span>
+        <h2 class="section-title">最新<strong>情報</strong></h2>
+      </div>
+      <a href="#" style="font-size:11px;letter-spacing:0.2em;color:var(--navy);font-family:'Cormorant Garamond',serif;text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px">ALL NEWS →</a>
+    </div>
+    <div class="news-list reveal">
+      <a href="#" class="news-item">
+        <span class="news-date en">2025.04.15</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-title">2025年度 新卒採用情報を公開しました</span>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date en">2025.03.28</span>
+        <span class="news-tag">実績</span>
+        <span class="news-title">○○農業協同組合様のコーポレートサイトをリニューアルしました</span>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date en">2025.03.10</span>
+        <span class="news-tag">実績</span>
+        <span class="news-title">地域イベント「春の収穫祭」のラジオCMおよびポスター制作を担当しました</span>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date en">2025.02.20</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-title">Webサイトを全面リニューアルしました</span>
+        <span class="news-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="contact-label en">CONTACT</span>
+    <h2 class="contact-title reveal" style="color:white">まずはお気軽に<br><strong>ご相談ください。</strong></h2>
+    <p class="contact-sub reveal">お見積もり・ご相談は無料です。どんな小さなことでもお気軽にどうぞ。</p>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">お名前 *</label>
+          <input class="form-input" type="text" placeholder="山田 太郎">
+        </div>
+        <div class="form-group">
+          <label class="form-label">会社名</label>
+          <input class="form-input" type="text" placeholder="○○農業協同組合">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">メールアドレス *</label>
+        <input class="form-input" type="email" placeholder="info@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">お問い合わせ内容 *</label>
+        <textarea class="form-input form-textarea" placeholder="ご相談内容をご記入ください"></textarea>
+      </div>
+      <button class="form-submit">送信する → SEND MESSAGE</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem">
+      <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+        <rect x="2" y="2" width="14" height="14" fill="rgba(255,255,255,0.6)"/>
+        <rect x="20" y="2" width="14" height="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <rect x="2" y="20" width="14" height="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <rect x="20" y="20" width="14" height="14" fill="#b8922a" opacity="0.7"/>
+      </svg>
+      <span style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.12em">誠廣社 SEIKOSHA INC.</span>
+    </div>
+    <p class="footer-copy">© 2025 SEIKOSHA INC. All Rights Reserved.</p>
+  </div>
+  <nav class="footer-nav">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">サイトマップ</a>
+    <a href="#">採用情報</a>
+  </nav>
+</footer>
+
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',window.scrollY>60);
+});
+
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+
+// Parallax hero image
+const heroImg=document.querySelector('.hero-img');
+window.addEventListener('scroll',()=>{
+  if(heroImg){
+    const scrolled=window.scrollY;
+    heroImg.style.transform=`scale(1.05) translateY(${scrolled*0.15}px)`;
+  }
+});
+</script>
+</body>
+</html>
